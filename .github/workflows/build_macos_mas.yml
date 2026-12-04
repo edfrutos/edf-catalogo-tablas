@@ -23,7 +23,7 @@ on:
 
 env:
   # Debe coincidir con la versión del registro de la app en App Store Connect
-  MAS_MARKETING_VERSION: '1.0'
+  MAS_MARKETING_VERSION: '1.0.1'
 
 jobs:
   build-mas:
