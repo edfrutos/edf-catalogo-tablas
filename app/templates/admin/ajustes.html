@@ -34,10 +34,10 @@
     <div class="card-header"><strong>Carpeta de copias de seguridad</strong></div>
     <div class="card-body">
       {% if carpeta_activa %}
-      <p class="mb-2">Carpeta actual: <code>{{ carpeta_activa }}</code></p>
+      <p class="mb-2">Carpeta actual: <code>{{ carpeta_activa|ruta_corta }}</code></p>
       {% elif ajustes.carpeta %}
       <div class="alert alert-warning py-2">
-        La carpeta <code>{{ ajustes.carpeta }}</code> ya no es accesible. Vuelve a elegirla.
+        La carpeta <code>{{ ajustes.carpeta|ruta_corta }}</code> ya no es accesible. Vuelve a elegirla.
       </div>
       {% else %}
       <p class="text-muted">Aún no has elegido ninguna carpeta.</p>
@@ -46,7 +46,7 @@
       <form id="form-carpeta" method="post" action="{{ url_for('store_settings.guardar_carpeta') }}" class="mb-3">
         <input type="hidden" name="marcador" id="marcador" value="" />
         <div class="input-group">
-          <input class="form-control" name="carpeta" id="carpeta" placeholder="/Users/tu-usuario/Documentos/Copias TablaTeca" value="{{ ajustes.carpeta }}" />
+          <input class="form-control" name="carpeta" id="carpeta" placeholder="~/Documents/Copias TablaTeca" value="{{ ajustes.carpeta|ruta_corta }}" />
           <button class="btn btn-outline-secondary" type="button" id="elegir"><i class="bi bi-folder2-open"></i> Elegir carpeta…</button>
           <button class="btn btn-primary" type="submit">Guardar</button>
         </div>
