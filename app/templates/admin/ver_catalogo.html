@@ -558,7 +558,7 @@
         <div class="col-md-6">
           <div class="catalog-meta-item">
             <i class="bi bi-calendar"></i>
-            <span><strong>Creada:</strong> {{ catalog.created_at }}</span>
+            <span><strong>Creada:</strong> {{ catalog.created_at|datetimeformat or catalog.created_at }}</span>
           </div>
           {% if not is_store_edition|default(false) %}
           <div class="catalog-meta-item">

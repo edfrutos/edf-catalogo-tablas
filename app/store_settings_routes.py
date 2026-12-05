@@ -72,7 +72,9 @@ def guardar_perfil():
 @store_settings_bp.route("/ajustes/carpeta", methods=["POST"])
 @admin_required
 def guardar_carpeta():
-    carpeta = (request.form.get("carpeta") or "").strip()
+    from app.filters import expandir_ruta
+
+    carpeta = expandir_ruta(request.form.get("carpeta"))
     marcador = (request.form.get("marcador") or "").strip()
     if not ajustes.es_escribible(carpeta):
         flash("No se puede escribir en esa carpeta. Elige otra.", "danger")

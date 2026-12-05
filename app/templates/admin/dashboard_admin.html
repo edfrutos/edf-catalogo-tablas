@@ -178,7 +178,7 @@ endblock %} {% block content %}
                    data-catalog-name="{{ cat.name }}">
           </td>
           <td><i class="bi bi-table"></i> {{ cat.name }}</td>
-          <td>{{ cat.tipo|capitalize }}</td>
+          <td>{{ cat.tipo|tipo_catalogo }}</td>
           <td>
             {% if cat.created_at %} 
               {{ cat.created_at.strftime('%Y-%m-%d %H:%M') if cat.created_at.strftime else cat.created_at }} 
